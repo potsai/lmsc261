@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+    ctx.fillStyle = "#5A8573";
+    ctx.fillRect(0, 0, w, h);
+
+  for (let i = 0; i < 256; i++) {
+    let cx = Math.random() * w;       
+    let cy = Math.random() * h;       
+    let radius = Math.random() * 8; 
+
+
+  if (cy > h / 2) {
+    ctx.fillStyle = "#C91C63";
+  } else {
+      ctx.fillStyle = "pink";  
+    }
+    ctx.beginPath();
+    ctx.arc(cx, 
+    cy, 
+    radius, 
+    0, 
+    Math.PI * 2);
+    ctx.fill();
+  }
+
+ 
+
+  
+
+</script>
