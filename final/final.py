@@ -4,7 +4,7 @@ from CTkVisualizer import AudioVisualizer
 import pygame
 import random
 
-# create the main application window
+# main application window
 root = ctk.CTk()
 root.title("Audio Visualizer")
 root.geometry('400x400')
