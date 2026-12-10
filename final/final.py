@@ -1,22 +1,8 @@
-# from playsound3 import playsound
-# import customtkinter as tk
-
-# def play_audio():
-#     playsound('sound.aif')
-#     playsound('among_boom.mp3')
-
-# root = tk.CTk()
-# root.geometry('400x400')
-
-# button = tk.CTkButton(root, text='play me!', command=play_audio)
-# button.pack()
-
-# root.mainloop()
-
 
 import customtkinter as ctk
 from CTkVisualizer import AudioVisualizer
 import pygame
+import random
 
 # create the main application window
 root = ctk.CTk()
@@ -24,23 +10,35 @@ root.title("Audio Visualizer")
 root.geometry('400x400')
 
 # initialize the audio visualizer
-visualizer = AudioVisualizer(root, "/Users/bryanwu/Documents/GitHub/lmsc261/final/ep321 final 3.mp3")
+visualizer = AudioVisualizer(root, "/Users/bryanwu/Documents/GitHub/lmsc261/final/epd-321 final 3.mp3")
 visualizer.pack(expand=True, fill="both")
 
-# root.playpausebutton = ctk.CTkButton(root, text="play / pause", height = 40, command=root.pauseunpausecommand)
-# root.playpausebutton.grid(row=1, column=0, sticky="ew")
+# functions 
+
+def random_color():
+    return random.choice(["PaleVioletRed1", "SteelBlue2", "purple", "azure", "GhostWhite", "light sky blue", "LightCoral", "gold", "teal", "navy"])
+
+def pauseunpausecommand():
+    if not visualizer.is_playing():
+        visualizer.resume()
+    else:
+        visualizer.pause()
 
 
-def changecolorcommand(root):
-        color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
-        root.visualizer.change_color(color)
+def changecolorcommand():
+    color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+    visualizer.change_color(color)
 
-# def pauseunpausecommand(root):
-#     if not root.visualizer.is_playing():
-#         root.visualizer.resume()
-#     else:
-#         root.visualizer.pause()
+    visualizer.canvas.configure(bg=random_color())
 
+# background colour configuration
+visualizer.canvas.configure(bg=random_color())
+    
 
-# run application
+playpausebutton = ctk.CTkButton(root, text="play / pause", height=40, command=pauseunpausecommand)
+playpausebutton.pack(fill="x")
+
+colorbutton = ctk.CTkButton(root, text="change color", height=40, command=changecolorcommand)
+colorbutton.pack(fill="x")
+
 root.mainloop()
