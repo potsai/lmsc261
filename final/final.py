@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 from CTkVisualizer import AudioVisualizer
 import pygame
